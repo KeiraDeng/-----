@@ -1,0 +1,35 @@
+<!-- pages/cardInfo/cardInfo.wxml -->
+<view class="container">
+  <view class="page-header">
+    <text class="back-btn" bindtap="backToMain">← 返回</text>
+    <text class="page-title">WeBank 微众卡</text>
+  </view>
+  
+  <view class="card-info">
+    <view class="card-visual">
+      <view class="card-number">**** **** **** 8888</view>
+      <view class="card-holder">持卡人：张三</view>
+    </view>
+    
+    <view class="balance-info">
+      <text class="balance-title">账户余额</text>
+      <view class="balance-amount">¥ 12,345.67</view>
+    </view>
+    
+    <view class="transaction-list">
+      <text class="transaction-title">近期交易</text>
+      <view class="transaction-item">
+        <text>超市购物</text>
+        <text class="amount">-¥128.50</text>
+      </view>
+      <view class="transaction-item">
+        <text>工资收入</text>
+        <text class="amount positive">+¥8,000.00</text>
+      </view>
+      <view class="transaction-item">
+        <text>餐饮消费</text>
+        <text class="amount">-¥85.00</text>
+      </view>
+    </view>
+  </view>
+</view>

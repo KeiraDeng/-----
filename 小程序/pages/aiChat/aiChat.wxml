@@ -1,0 +1,40 @@
+<!-- pages/aiChat/aiChat.wxml -->
+<view class="container">
+  <scroll-view class="chat-messages" scroll-y scroll-into-view="{{scrollToView}}" scroll-with-animation>
+    <view wx:for="{{messages}}" wx:key="index" class="{{item.type === 'ai' ? 'ai-message' : 'user-message'}}" id="msg{{index}}">
+      <view class="message-avatar">{{item.type === 'ai' ? '🤖' : '👤'}}</view>
+      <view class="message-content">
+        <text wx:if="{{item.text}}" class="message-text">{{item.text}}</text>
+        <image wx:if="{{item.image}}" src="{{item.image}}" class="message-image" mode="widthFix"></image>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="quick-actions">
+    <button class="quick-btn" bindtap="quickQuery">📊 快速查询账单</button>
+    <button class="quick-btn" bindtap="generateReport">📈 AI生成消费报告</button>
+    <button class="quick-btn" bindtap="riskPrediction">🎯 用户风险预测</button>
+  </view>
+
+  <view class="chat-input-area">
+    <input class="voice-input" value="{{inputValue}}" bindinput="onInput" placeholder="请输入您的问题..." confirm-type="send" bindconfirm="sendMessage"/>
+    <button class="send-btn" bindtap="sendMessage">发送</button>
+  </view>
+
+  <!-- 快速查询选项 -->
+  <view class="modal {{quickQueryVisible ? 'active' : ''}}">
+    <view class="modal-overlay" catchtap="closeQuickQuery"></view>
+    <view class="modal-content">
+      <text class="modal-title">快速查询</text>
+      <button class="query-option" bindtap="queryExample" data-type="本月消费">帮我查询这个月花了多少钱？</button>
+      <button class="query-option" bindtap="queryExample" data-type="最大支出">本月最大的一笔支出是什么？</button>
+      <button class="query-option" bindtap="queryExample" data-type="收入统计">本月总收入是多少？</button>
+      <button class="action-btn secondary" bindtap="closeQuickQuery">取消</button>
+    </view>
+  </view>
+
+  <!-- Canvas用于绘制图片 -->
+  <canvas canvas-id="reportCanvas" style="width: 450px; height: 750px; position: fixed; left: -9999px;"></canvas>
+  <canvas canvas-id="billCanvas" style="width: 450px; height: 600px; position: fixed; left: -9999px;"></canvas>
+  <canvas canvas-id="riskCanvas" style="width: 450px; height: 750px; position: fixed; left: -9999px;"></canvas>
+</view>

@@ -1,0 +1,6 @@
+income_volatility,surplus_rate,emergency_coverage,dti,repayment_pressure,r1_r2_holding_ratio,r4_r5_holding_ratio,trading_frequency,leverage_usage,single_product_concentration,rigid_expense_ratio,risk_level
+0.62,0.15,1.5,0.52,0.42,0.35,0.55,32,1,0.52,0.28,4
+0.68,0.12,1.8,0.55,0.45,0.30,0.60,38,1,0.58,0.25,4
+0.58,0.18,1.2,0.50,0.40,0.38,0.52,28,1,0.48,0.32,4
+0.72,0.10,1.6,0.58,0.48,0.28,0.65,42,1,0.62,0.22,4
+0.65,0.14,1.4,0.53,0.43,0.33,0.58,35,1,0.55,0.27,4

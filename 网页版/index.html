@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeBank 微众银行 - 财富+</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 主页面 -->
+    <div id="mainPage" class="page active">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <div class="menu-icon" onclick="openSidebar()">
+                <div class="menu-line"></div>
+                <div class="menu-line"></div>
+                <div class="menu-line"></div>
+            </div>
+            <div class="header-content">
+                <h1>WeBank 微众银行</h1>
+                <div class="brand">财富+</div>
+                <p class="slogan">财富+一点 生活好一点</p>
+            </div>
+            <button class="login-btn" onclick="showLogin()">一键登录</button>
+        </header>
+
+        <!-- 风险标签（测试后显示） -->
+        <div id="riskBadge" class="risk-badge" style="display: none;"></div>
+
+        <!-- 活期+Plus 产品 -->
+        <section class="product-main">
+            <h2>活期+Plus</h2>
+            <div class="rate-highlight">
+                <span class="rate">5.08%</span>
+                <span class="rate-desc">成立以来年化</span>
+            </div>
+            <p class="date-info">2025/4/17 成立</p>
+            <button class="action-btn primary">立即转入</button>
+            <div class="features">
+                <div class="feature-item">✓ 正收益</div>
+                <div class="feature-item">✓ 随时转出</div>
+                <div class="feature-item">✓ 实时到账</div>
+                <div class="feature-item">✓ 早收益</div>
+            </div>
+        </section>
+
+        <!-- 热门产品 -->
+        <section class="hot-products">
+            <h3>热门产品</h3>
+            <div class="product-card">
+                <div class="product-name">活期+</div>
+                <div class="product-rate">1.65% <span>最高近七日年化</span></div>
+                <div class="product-min">0.01元起购</div>
+                <button class="action-btn secondary">立即买入</button>
+            </div>
+        </section>
+
+        <!-- 底部导航 -->
+        <nav class="bottom-nav">
+            <div class="nav-item active">
+                <span class="nav-icon">📊</span>
+                <span>总览</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">💰</span>
+                <span>理财</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">🎁</span>
+                <span>权益</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- 侧边栏 -->
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-overlay" onclick="closeSidebar()"></div>
+        <div class="sidebar-content">
+            <div class="sidebar-header"></div>
+            
+            <div class="webank-card" onclick="showSceneSelection()">
+                <span>💳</span>
+                <span>WeBank 微众卡</span>
+            </div>
+
+            <div class="menu-list">
+                <div class="menu-item">
+                    <span class="menu-icon">✓</span>
+                    <span>账户与安全</span>
+                    <span class="arrow">→</span>
+                </div>
+                <div class="menu-item">
+                    <span class="menu-icon">👛</span>
+                    <span>We支付</span>
+                    <span class="arrow">→</span>
+                </div>
+                <div class="menu-item">
+                    <span class="menu-icon">📄</span>
+                    <span>证明开具</span>
+                    <span class="arrow">→</span>
+                </div>
+                <div class="menu-item">
+                    <span class="menu-icon">🎧</span>
+                    <span>客服帮助</span>
+                    <span class="arrow">→</span>
+                </div>
+                <div class="menu-item">
+                    <span class="menu-icon">🔒</span>
+                    <span>隐私与授权</span>
+                    <span class="arrow">→</span>
+                </div>
+                <div class="menu-item">
+                    <span class="menu-icon">🐧</span>
+                    <span>关于我们</span>
+                    <span class="arrow">→</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 场景选择弹窗 -->
+    <div id="sceneModal" class="modal">
+        <div class="modal-content scene-selection">
+            <h2>隐私保护</h2>
+            <p class="scene-tip">当前页面有您的资产或密码等敏感信息，为保护隐私，请选择您现在的环境</p>
+            <button class="scene-btn" onclick="selectScene('private')">
+                <span class="scene-number">1</span>
+                <span class="scene-text">我在私密环境<br><small>（家里/独自房间）</small></span>
+            </button>
+            <button class="scene-btn" onclick="selectScene('public')">
+                <span class="scene-number">2</span>
+                <span class="scene-text">我在公共环境<br><small>（地铁/超市）</small></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 公共环境二次确认 -->
+    <div id="publicModal" class="modal">
+        <div class="modal-content">
+            <h3>公共环境提示</h3>
+            <p>公共环境建议佩戴耳机，戴好了吗？</p>
+            <button class="action-btn primary" onclick="confirmHeadphone('yes')">1. 已戴好，继续读</button>
+            <button class="action-btn secondary" onclick="confirmHeadphone('no')">2. 暂时没耳机，我等您</button>
+        </div>
+    </div>
+
+    <!-- 模糊播报选择 -->
+    <div id="fuzzyModal" class="modal">
+        <div class="modal-content">
+            <h3>播报方式选择</h3>
+            <p>不戴耳机的话，可选择"模糊播报"（只说大概范围）</p>
+            <button class="action-btn primary" onclick="selectBroadcast('fuzzy')">1. 模糊播报</button>
+            <button class="action-btn secondary" onclick="selectBroadcast('wait')">2. 我再等您戴耳机</button>
+        </div>
+    </div>
+
+    <!-- 银行卡信息页面 -->
+    <div id="cardInfoPage" class="page">
+        <div class="page-header">
+            <button class="back-btn" onclick="backToMain()">← 返回</button>
+            <h2>WeBank 微众卡</h2>
+        </div>
+        <div class="card-info">
+            <div class="card-visual">
+                <div class="card-number">**** **** **** 8888</div>
+                <div class="card-holder">持卡人：张三</div>
+            </div>
+            <div class="balance-info">
+                <h3>账户余额</h3>
+                <div class="balance-amount">¥ 12,345.67</div>
+            </div>
+            <div class="transaction-list">
+                <h4>近期交易</h4>
+                <div class="transaction-item">
+                    <span>超市购物</span>
+                    <span class="amount">-¥128.50</span>
+                </div>
+                <div class="transaction-item">
+                    <span>工资收入</span>
+                    <span class="amount positive">+¥8,000.00</span>
+                </div>
+                <div class="transaction-item">
+                    <span>餐饮消费</span>
+                    <span class="amount">-¥85.00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI助手按钮 -->
+    <div class="ai-assistant-btn" onclick="openAIChat()">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%234A90E2'/%3E%3Ccircle cx='35' cy='40' r='5' fill='white'/%3E%3Ccircle cx='65' cy='40' r='5' fill='white'/%3E%3Cpath d='M 30 60 Q 50 70 70 60' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E" alt="AI助手">
+    </div>
+
+    <!-- AI助手对话框 -->
+    <div id="aiChatModal" class="modal ai-chat-modal" onclick="closeAIChatOnOverlay(event)">
+        <div class="modal-content ai-chat-content" onclick="event.stopPropagation()">
+            <div class="ai-chat-header">
+                <h3>🤖 小微智能助手</h3>
+                <button class="close-btn" onclick="closeAIChat()">×</button>
+            </div>
+            <div id="chatMessages" class="chat-messages">
+                <div class="ai-message">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-text">您好！我是小微，有什么可以帮您的吗？</div>
+                </div>
+            </div>
+            <div class="quick-actions">
+                <button class="quick-btn" onclick="quickQuery()">📊 快速查询账单</button>
+                <button class="quick-btn" onclick="generateReport()">📈 AI生成消费报告</button>
+                <button class="quick-btn" onclick="riskPrediction()">🎯 用户风险预测</button>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="voiceInput" placeholder="请输入您的问题或点击语音输入...">
+                <button class="voice-btn" onclick="startVoiceInput()">🎤</button>
+                <button class="send-btn" onclick="sendMessage()">发送</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 快速查询选项 -->
+    <div id="quickQueryModal" class="modal">
+        <div class="modal-content">
+            <h3>快速查询</h3>
+            <button class="query-option" onclick="queryExample('本月消费')">帮我查询这个月花了多少钱？</button>
+            <button class="query-option" onclick="queryExample('最大支出')">本月最大的一笔支出是什么？</button>
+            <button class="query-option" onclick="queryExample('收入统计')">本月总收入是多少？</button>
+            <button class="action-btn secondary" onclick="closeQuickQuery()">取消</button>
+        </div>
+    </div>
+
+    <script src="data-processor.js"></script>
+    <script src="risk-processor.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

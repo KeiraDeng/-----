@@ -1,0 +1,195 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <!-- 顶部导航 -->
+  <view class="header">
+    <view class="menu-icon" bindtap="openSidebar">
+      <view class="menu-line"></view>
+      <view class="menu-line"></view>
+      <view class="menu-line"></view>
+    </view>
+    <view class="header-content">
+      <text class="header-title">WeBank 微众银行</text>
+      <view class="brand">财富+</view>
+      <text class="slogan">财富+一点 生活好一点</text>
+    </view>
+    <button class="login-btn" bindtap="showLogin">一键登录</button>
+  </view>
+
+  <!-- 风险标签 -->
+  <view wx:if="{{showRiskBadge}}" class="risk-badge {{riskBadgeClass}}">
+    {{riskBadgeText}}
+  </view>
+
+  <!-- 活期+Plus 产品 -->
+  <view class="product-main">
+    <text class="product-title">活期+Plus</text>
+    <view class="rate-highlight">
+      <text class="rate">5.08%</text>
+      <text class="rate-desc">成立以来年化</text>
+    </view>
+    <text class="date-info">2025/4/17 成立</text>
+    <button class="action-btn primary">立即转入</button>
+    <view class="features">
+      <view class="feature-item">✓ 正收益</view>
+      <view class="feature-item">✓ 随时转出</view>
+      <view class="feature-item">✓ 实时到账</view>
+      <view class="feature-item">✓ 早收益</view>
+    </view>
+  </view>
+
+  <!-- 热门产品 -->
+  <view class="hot-products">
+    <text class="section-title">热门产品</text>
+    <view class="product-card">
+      <view class="product-name">活期+</view>
+      <view class="product-rate">1.65% <text class="rate-label">最高近七日年化</text></view>
+      <view class="product-min">0.01元起购</view>
+      <button class="action-btn secondary">立即买入</button>
+    </view>
+  </view>
+
+  <!-- 底部导航 -->
+  <view class="bottom-nav">
+    <view class="nav-item {{currentTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-index="0">
+      <text class="nav-icon">📊</text>
+      <text class="nav-text">总览</text>
+    </view>
+    <view class="nav-item {{currentTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-index="1">
+      <text class="nav-icon">💰</text>
+      <text class="nav-text">理财</text>
+    </view>
+    <view class="nav-item {{currentTab === 2 ? 'active' : ''}}" bindtap="switchTab" data-index="2">
+      <text class="nav-icon">🎁</text>
+      <text class="nav-text">权益</text>
+    </view>
+  </view>
+
+  <!-- 侧边栏 -->
+  <view class="sidebar {{sidebarVisible ? 'active' : ''}}" catchtap="closeSidebar">
+    <view class="sidebar-content" catchtap="stopPropagation">
+      <view class="sidebar-header"></view>
+      
+      <view class="webank-card" bindtap="showSceneSelection">
+        <text>💳</text>
+        <text>WeBank 微众卡</text>
+      </view>
+
+      <view class="menu-list">
+        <view class="menu-item">
+          <text class="menu-icon">✓</text>
+          <text>账户与安全</text>
+          <text class="arrow">→</text>
+        </view>
+        <view class="menu-item">
+          <text class="menu-icon">👛</text>
+          <text>We支付</text>
+          <text class="arrow">→</text>
+        </view>
+        <view class="menu-item">
+          <text class="menu-icon">📄</text>
+          <text>证明开具</text>
+          <text class="arrow">→</text>
+        </view>
+        <view class="menu-item">
+          <text class="menu-icon">🎧</text>
+          <text>客服帮助</text>
+          <text class="arrow">→</text>
+        </view>
+        <view class="menu-item">
+          <text class="menu-icon">🔒</text>
+          <text>隐私与授权</text>
+          <text class="arrow">→</text>
+        </view>
+        <view class="menu-item">
+          <text class="menu-icon">🐧</text>
+          <text>关于我们</text>
+          <text class="arrow">→</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 读屏检测弹窗 -->
+  <view class="modal {{detectionModalVisible ? 'active' : ''}}">
+    <view class="modal-content detection-modal">
+      <!-- 检测中状态 -->
+      <block wx:if="{{isDetecting}}">
+        <view class="detection-icon">
+          <view class="scanning-circle"></view>
+          <text class="icon-text">🔍</text>
+        </view>
+        <text class="detection-title">正在检测辅助功能</text>
+        <text class="detection-subtitle">请稍候...</text>
+      </block>
+      
+      <!-- 检测完成状态 -->
+      <block wx:else>
+        <view class="detection-icon">
+          <view class="success-circle"></view>
+          <text class="icon-text">{{isScreenReaderEnabled ? '👁️' : '📱'}}</text>
+        </view>
+        <text class="detection-title">检测完成</text>
+        <text class="detection-result">
+          {{isScreenReaderEnabled ? '✓ 已检测到读屏功能' : '✓ 未检测到读屏功能'}}
+        </text>
+        <view class="detection-status">
+          <view class="status-item {{isScreenReaderEnabled ? 'active' : ''}}">
+            <view class="status-dot"></view>
+            <text>视障辅助模式</text>
+          </view>
+          <view class="status-item {{!isScreenReaderEnabled ? 'active' : ''}}">
+            <view class="status-dot"></view>
+            <text>标准模式</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 场景选择弹窗 -->
+  <view class="modal {{sceneModalVisible ? 'active' : ''}}">
+    <view class="modal-content scene-selection">
+      <text class="modal-title">隐私保护</text>
+      <text class="scene-tip">当前页面有您的资产或密码等敏感信息，为保护隐私，请选择您现在的环境</text>
+      <button class="scene-btn" bindtap="selectScene" data-scene="private">
+        <view class="scene-number">1</view>
+        <view class="scene-text">
+          <text>我在私密环境</text>
+          <text class="scene-desc">（家里/独自房间）</text>
+        </view>
+      </button>
+      <button class="scene-btn" bindtap="selectScene" data-scene="public">
+        <view class="scene-number">2</view>
+        <view class="scene-text">
+          <text>我在公共环境</text>
+          <text class="scene-desc">（地铁/超市）</text>
+        </view>
+      </button>
+    </view>
+  </view>
+
+  <!-- 公共环境二次确认 -->
+  <view class="modal {{publicModalVisible ? 'active' : ''}}">
+    <view class="modal-content">
+      <text class="modal-title">公共环境提示</text>
+      <text class="modal-text">公共环境建议佩戴耳机，戴好了吗？</text>
+      <button class="action-btn primary" bindtap="confirmHeadphone" data-choice="yes">1. 已戴好，继续读</button>
+      <button class="action-btn secondary" bindtap="confirmHeadphone" data-choice="no">2. 暂时没耳机，我等您</button>
+    </view>
+  </view>
+
+  <!-- 模糊播报选择 -->
+  <view class="modal {{fuzzyModalVisible ? 'active' : ''}}">
+    <view class="modal-content">
+      <text class="modal-title">播报方式选择</text>
+      <text class="modal-text">不戴耳机的话，可选择"模糊播报"（只说大概范围）</text>
+      <button class="action-btn primary" bindtap="selectBroadcast" data-type="fuzzy">1. 模糊播报</button>
+      <button class="action-btn secondary" bindtap="selectBroadcast" data-type="wait">2. 我再等您戴耳机</button>
+    </view>
+  </view>
+
+  <!-- AI助手按钮 -->
+  <view class="ai-assistant-btn" bindtap="openAIChat">
+    <image src="/images/ai-icon.svg" mode="aspectFit"></image>
+  </view>
+</view>

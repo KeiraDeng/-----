@@ -1,0 +1,2 @@
+user_id,income_volatility,surplus_rate,emergency_coverage,dti,repayment_pressure,r1_r2_holding_ratio,r4_r5_holding_ratio,trading_frequency,leverage_usage,single_product_concentration,rigid_expense_ratio,risk_level
+USER_R2_001,0.25,0.35,4.5,0.35,0.25,0.85,0.05,8,0,0.35,0.45,2
